@@ -1,0 +1,647 @@
+{
+ "name": "emkay-brick-pi5-5in",
+ "steps": [
+  {
+   "note": "base",
+   "parts": [
+    {
+     "part": "3027",
+     "colour": 72,
+     "colour_name": "Dark Bluish Grey",
+     "name": "Plate  6 x 16",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "note": "usb",
+   "parts": [
+    {
+     "part": "3008",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Brick  1 x  8",
+     "count": 6
+    },
+    {
+     "part": "3010",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Brick  1 x  4",
+     "count": 2
+    },
+    {
+     "part": "3622",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Brick  1 x  3",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3009",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Brick  1 x  6",
+     "count": 8
+    },
+    {
+     "part": "3622",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Brick  1 x  3",
+     "count": 2
+    },
+    {
+     "part": "3633",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Fence Lattice  1 x  4 x  1",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3008",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Brick  1 x  8",
+     "count": 6
+    },
+    {
+     "part": "3010",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Brick  1 x  4",
+     "count": 2
+    },
+    {
+     "part": "3633",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Fence Lattice  1 x  4 x  1",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3008",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Brick  1 x  8",
+     "count": 2
+    },
+    {
+     "part": "3009",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Brick  1 x  6",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3008",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Brick  1 x  8",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "note": "electronics",
+   "parts": [
+    {
+     "part": "3941",
+     "colour": 71,
+     "colour_name": "Light Bluish Grey",
+     "name": "Brick  2 x  2 Round without Reinforcement",
+     "count": 16
+    },
+    {
+     "part": "4032a",
+     "colour": 71,
+     "colour_name": "Light Bluish Grey",
+     "name": "Plate  2 x  2 Round with Axlehole",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3020",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Plate  2 x  4",
+     "count": 5
+    },
+    {
+     "part": "3023b",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Plate  1 x  2",
+     "count": 1
+    },
+    {
+     "part": "3024",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Plate  1 x  1",
+     "count": 2
+    },
+    {
+     "part": "3460",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Plate  1 x  8",
+     "count": 9
+    },
+    {
+     "part": "3666",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Plate  1 x  6",
+     "count": 2
+    },
+    {
+     "part": "3710",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Plate  1 x  4",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3020",
+     "colour": 47,
+     "colour_name": "Trans-Clear",
+     "name": "Plate  2 x  4",
+     "count": 13
+    },
+    {
+     "part": "3022",
+     "colour": 47,
+     "colour_name": "Trans-Clear",
+     "name": "Plate  2 x  2",
+     "count": 2
+    },
+    {
+     "part": "3023b",
+     "colour": 47,
+     "colour_name": "Trans-Clear",
+     "name": "Plate  1 x  2",
+     "count": 2
+    },
+    {
+     "part": "3710",
+     "colour": 47,
+     "colour_name": "Trans-Clear",
+     "name": "Plate  1 x  4",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3068b",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Tile  2 x  2 with Groove",
+     "count": 2
+    },
+    {
+     "part": "4162",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Tile  1 x  8",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "2431",
+     "colour": 47,
+     "colour_name": "Trans-Clear",
+     "name": "Tile  1 x  4 with Groove",
+     "count": 4
+    },
+    {
+     "part": "3068b",
+     "colour": 47,
+     "colour_name": "Trans-Clear",
+     "name": "Tile  2 x  2 with Groove",
+     "count": 2
+    },
+    {
+     "part": "87079",
+     "colour": 47,
+     "colour_name": "Trans-Clear",
+     "name": "Tile  2 x  4",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3001",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  2 x  4",
+     "count": 2
+    },
+    {
+     "part": "3008",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  8",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3004",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  2",
+     "count": 4
+    },
+    {
+     "part": "3009",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  6",
+     "count": 2
+    },
+    {
+     "part": "3010",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  4",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3001",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  2 x  4",
+     "count": 2
+    },
+    {
+     "part": "3622",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  3",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3004",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  2",
+     "count": 4
+    },
+    {
+     "part": "3009",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  6",
+     "count": 2
+    },
+    {
+     "part": "3010",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  4",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3001",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  2 x  4",
+     "count": 2
+    },
+    {
+     "part": "3622",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  3",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3004",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  2",
+     "count": 4
+    },
+    {
+     "part": "3009",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  6",
+     "count": 2
+    },
+    {
+     "part": "3010",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  4",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3001",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  2 x  4",
+     "count": 2
+    },
+    {
+     "part": "3622",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  3",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3004",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  2",
+     "count": 3
+    },
+    {
+     "part": "3009",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  6",
+     "count": 4
+    },
+    {
+     "part": "3010",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  4",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3001",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  2 x  4",
+     "count": 2
+    },
+    {
+     "part": "3622",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  3",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3004",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  2",
+     "count": 4
+    },
+    {
+     "part": "3009",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  6",
+     "count": 2
+    },
+    {
+     "part": "3010",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  4",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3001",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  2 x  4",
+     "count": 2
+    },
+    {
+     "part": "3622",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  3",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3004",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  2",
+     "count": 4
+    },
+    {
+     "part": "3009",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  6",
+     "count": 2
+    },
+    {
+     "part": "3010",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  4",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3001",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  2 x  4",
+     "count": 2
+    },
+    {
+     "part": "3622",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  3",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3004",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  2",
+     "count": 4
+    },
+    {
+     "part": "3009",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  6",
+     "count": 2
+    },
+    {
+     "part": "3010",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  4",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "note": "screen",
+   "parts": [
+    {
+     "part": "3001",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  2 x  4",
+     "count": 2
+    },
+    {
+     "part": "3008",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  8",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3027",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Plate  6 x 16",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "11477",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Slope Brick Curved  2 x  1",
+     "count": 32
+    },
+    {
+     "part": "3034",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Plate  2 x  8",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "87079",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Tile  2 x  4",
+     "count": 4
+    }
+   ]
+  }
+ ]
+}
