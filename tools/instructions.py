@@ -59,11 +59,12 @@ def render(model, out, *, step=None, last=None, size=900, angles=(25, -30)):
 
 
 def whiten(im):
-    """LeoCAD draws on dark grey; LEGO books are light. Flood the background white."""
+    """If LeoCAD drew on another colour than white, flood the background white.
+    Strict: dark parts can be shaded close to LeoCAD's dark grey."""
     for xy in ((0, 0), (im.width - 1, 0), (0, im.height - 1),
                (im.width - 1, im.height - 1)):
         if im.getpixel(xy) != (255, 255, 255):
-            ImageDraw.floodfill(im, xy, (255, 255, 255), thresh=24)
+            ImageDraw.floodfill(im, xy, (255, 255, 255), thresh=4)
     return im
 
 
