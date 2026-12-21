@@ -173,6 +173,27 @@ def wrap(c, text, x, y, width, font="Helvetica", size=11, leading=14):
     return y - leading
 
 
+def split_stand_ins(mpd, folder):
+    """LeoCAD frames a picture by the parts it knows from the library, and
+    leaves out stand-ins kept inside the model file – so a tall phone gets
+    cut off. Put the stand-ins into the library and render the main model."""
+    files, cur = {}, None
+    for line in open(mpd, encoding="utf-8"):
+        if line.startswith("0 FILE "):
+            cur = line[7:].strip()
+            files[cur] = []
+            continue
+        files[cur].append(line)
+    names = list(files)
+    for n in names[1:]:
+        with open(os.path.join(LDRAW, "parts", n), "w") as f:
+            f.writelines(files[n])
+    main = os.path.join(folder, names[0])
+    with open(main, "w") as f:
+        f.writelines(files[names[0]])
+    return main
+
+
 def main(model):
     name = os.path.splitext(os.path.basename(model))[0]
     root = os.path.join(os.path.dirname(model), "..")
@@ -180,6 +201,7 @@ def main(model):
     work = os.path.join(root, "render", name)
     os.makedirs(os.path.join(work, "steps"), exist_ok=True)
     n = len(data["steps"])
+    model = split_stand_ins(model, work)
 
     render(model, os.path.join(work, "steps", "step.png"), step=1, last=n)
     steps = []
