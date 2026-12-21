@@ -249,28 +249,59 @@ def tower(m, layers=15):
 
 # ------------------------------------------------------------ stand-ins
 
+def _ring(cx, cy, r0, r1, a0, a1, colour, n=32, z=-1):
+    """Part of a ring in the screen's plane (x right, y down), angles in degrees."""
+    import math
+    out = []
+    for i in range(n):
+        t0 = math.radians(a0 + (a1 - a0) * i / n)
+        t1 = math.radians(a0 + (a1 - a0) * (i + 1) / n)
+        pts = [(cx + r * math.cos(t), cy + r * math.sin(t))
+               for r, t in ((r0, t0), (r1, t0), (r1, t1), (r0, t1))]
+        out.append(f"4 {colour} " + " ".join(f"{x:.2f} {y:.2f} {z}" for x, y in pts))
+    return out
+
+
+def emkay_face(cx, cy, width):
+    """Emkay's face from ovos-gui-web's emkay pack: two big lens eyes, white
+    above and grey below, and a thick smile with round ends. Sizes are parts
+    of the face's width, measured from the pack (480 wide)."""
+    out = []
+    ex, er = 0.234 * width, 0.18 * width        # eye centres and outer radius
+    ey = cy - 0.17 * width
+    for x in (cx - ex, cx + ex):
+        out += _ring(x, ey, 0.54 * er, er, 180, 360, 15)   # upper half: white
+        out += _ring(x, ey, 0.54 * er, er, 0, 180, 72)     # lower half: grey
+    # the smile: a thick arc, the middle lower than the ends
+    import math
+    w, sag, t = 0.6 * width, 0.19 * 0.6 * width, 0.1 * width
+    R = (w * w / 4 + sag * sag) / (2 * sag)
+    half = math.degrees(math.asin(w / 2 / R))
+    my = cy + 0.265 * width                      # middle of the smile's line
+    centre = my - R
+    out += _ring(cx, centre, R - t / 2, R + t / 2, 90 - half, 90 + half, 15, n=40)
+    for sgn in (-1, 1):                          # round ends
+        a = math.radians(90 + sgn * half)
+        out += _ring(cx + R * math.cos(a), centre + R * math.sin(a), 0, t / 2,
+                     0, 360, 15, n=16, z=-1.2)
+    return out
+
+
 def stand_in(name, title, w, h, t, aw, ah):
     """A screen or a phone that is drawn but not counted: a black slab with
-    Emkay's resting face, made of LDraw primitives (no textures).
+    Emkay's face, drawn as plain geometry (no textures).
     Sizes in mm; the origin is the bottom of the front face."""
     k = 2.5                       # LDU per mm
     W2, H, T = w * k / 2, h * k, t * k
     AW, AH = aw * k, ah * k
     top = -(H + AH) / 2           # top of the picture, centred on the slab
-    ex, ey, r = 0.26 * AW, top + 0.337 * AH, 0.0477 * AW
     out = [f"0 FILE {name}", f"0 {title} stand-in", "0 !LDRAW_ORG Unofficial_Part",
            f"4 0 {-W2:g} 0 0 {W2:g} 0 0 {W2:g} {-H:g} 0 {-W2:g} {-H:g} 0",
            f"4 0 {-W2:g} 0 {T:g} {-W2:g} {-H:g} {T:g} {W2:g} {-H:g} {T:g} {W2:g} 0 {T:g}",
            f"4 0 {-W2:g} {-H:g} 0 {W2:g} {-H:g} 0 {W2:g} {-H:g} {T:g} {-W2:g} {-H:g} {T:g}",
            f"4 0 {-W2:g} 0 0 {-W2:g} 0 {T:g} {-W2:g} {-H:g} {T:g} {-W2:g} {-H:g} 0",
            f"4 0 {W2:g} 0 0 {W2:g} {-H:g} 0 {W2:g} {-H:g} {T:g} {W2:g} 0 {T:g}"]
-    for x in (-ex, ex):
-        # upper half of each eye white, lower half grey, like the real face
-        # (turned, not mirrored: LeoCAD draws mirrored primitives wrongly)
-        out.append(f"1 15 {x:.1f} {ey:.1f} -1 {-r:.2f} 0 0 0 0 {-r:.2f} 0 -1 0 2-4ring2.dat")
-        out.append(f"1 71 {x:.1f} {ey:.1f} -1 {r:.2f} 0 0 0 0 {r:.2f} 0 -1 0 2-4ring2.dat")
-    my = top + 0.674 * AH
-    out.append(f"1 15 0 {my:.1f} -1 {0.155 * AW:.1f} 0 0 0 0 {0.071 * AW:.1f} 0 -1 0 2-4disc.dat")
+    out += emkay_face(0, top + AH / 2, AW)
     return out + [""]
 
 
