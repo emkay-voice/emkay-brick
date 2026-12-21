@@ -50,7 +50,7 @@ def leocad():
 def render(model, out, *, step=None, last=None, size=900, angles=(25, -30)):
     cmd = leocad() + ["-l", LDRAW, model, "-i", out, "-w", str(size),
                       "-h", str(size), "--camera-angles", str(angles[0]),
-                      str(angles[1]), "--aa-samples", "4"]
+                      str(angles[1]), "--aa-samples", "4", "--orthographic"]
     if step:
         cmd += ["-f", str(step), "-t", str(last or step), "--highlight",
                 "--highlight-color", "#FFFFB000"]
@@ -78,19 +78,19 @@ def trim(path, pad=20):
     return im.size
 
 
-def clear_background(path):
-    """Part pictures sit on the blue callout, so their white goes see-through."""
+CALLOUT = (223, 238, 252)
+
+
+def on_colour(path, colour):
+    """A copy of a part picture with its white background in another colour."""
     im = Image.open(path).convert("RGB")
-    key = (255, 0, 255)
     for xy in ((0, 0), (im.width - 1, 0), (0, im.height - 1),
                (im.width - 1, im.height - 1)):
         if im.getpixel(xy) == (255, 255, 255):
-            ImageDraw.floodfill(im, xy, key, thresh=6)
-    diff = ImageChops.difference(im, Image.new("RGB", im.size, key))
-    alpha = diff.convert("L").point(lambda v: 0 if v == 0 else 255)
-    rgba = im.convert("RGBA")
-    rgba.putalpha(alpha)
-    rgba.save(path)
+            ImageDraw.floodfill(im, xy, colour, thresh=10)
+    out = path[:-4] + "_c.png"
+    im.save(out)
+    return out
 
 
 def part_pictures(data, folder):
@@ -108,7 +108,7 @@ def part_pictures(data, folder):
                     f.write(f'1 {p["colour"]} 0 0 0 1 0 0 0 1 0 0 0 1 {p["part"]}.dat\n')
                 render(ldr, png, size=300, angles=(30, -40))
                 trim(png, pad=6)
-                clear_background(png)
+                on_colour(png, CALLOUT)
             seen[key] = png
     return seen
 
@@ -124,8 +124,7 @@ def draw_image(c, path, x, y, w, h, scale=1.0):
     im = Image.open(path)
     k = min(w / im.width, h / im.height) * scale
     iw, ih = im.width * k, im.height * k
-    c.drawImage(ImageReader(path), x + (w - iw) / 2, y + (h - ih) / 2, iw, ih,
-                mask="auto")
+    c.drawImage(ImageReader(path), x + (w - iw) / 2, y + (h - ih) / 2, iw, ih)
 
 
 def callout(c, parts, pics, x, top, maxw):
@@ -141,7 +140,7 @@ def callout(c, parts, pics, x, top, maxw):
     for i, p in enumerate(parts):
         cx = x + gap + (i % cols) * (cell + gap)
         cy = top - gap - (i // cols + 1) * (cell + 22) + 22
-        draw_image(c, pics[f'{p["part"]}_{p["colour"]}'], cx, cy + 4, cell,
+        draw_image(c, pics[f'{p["part"]}_{p["colour"]}'][:-4] + "_c.png", cx, cy + 4, cell,
                    cell - 14, size_of(p["part"]))
         c.setFillColor(HexColor("#000000"))
         c.setFont("Helvetica-Bold", 11)
@@ -240,7 +239,7 @@ def main(model):
         c.setFillColor(HexColor("#000000"))
         c.setFont("Helvetica-Bold", 40)
         c.drawString(34, H - 64, str(i))
-        h = callout(c, s["parts"], pics, 96, H - 26, W * 0.42)
+        h = callout(c, s["parts"], pics, 96, H - 26, W * 0.42) if s["parts"] else 0
         note = NOTES.get(s["note"] or "")
         img_top = H - 30
         if note:
