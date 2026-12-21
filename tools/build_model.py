@@ -266,10 +266,11 @@ def stand_in(name, title, w, h, t, aw, ah):
            f"4 0 {W2:g} 0 0 {W2:g} {-H:g} 0 {W2:g} {-H:g} {T:g} {W2:g} 0 {T:g}"]
     for x in (-ex, ex):
         # upper half of each eye white, lower half grey, like the real face
-        out.append(f"1 15 {x:.1f} {ey:.1f} -1 {r:.2f} 0 0 0 0 {-r:.2f} 0 1 0 2-4ring2.dat")
-        out.append(f"1 71 {x:.1f} {ey:.1f} -1 {r:.2f} 0 0 0 0 {r:.2f} 0 1 0 2-4ring2.dat")
+        # (turned, not mirrored: LeoCAD draws mirrored primitives wrongly)
+        out.append(f"1 15 {x:.1f} {ey:.1f} -1 {-r:.2f} 0 0 0 0 {-r:.2f} 0 -1 0 2-4ring2.dat")
+        out.append(f"1 71 {x:.1f} {ey:.1f} -1 {r:.2f} 0 0 0 0 {r:.2f} 0 -1 0 2-4ring2.dat")
     my = top + 0.674 * AH
-    out.append(f"1 15 0 {my:.1f} -1 {0.155 * AW:.1f} 0 0 0 0 {0.071 * AW:.1f} 0 1 0 2-4disc.dat")
+    out.append(f"1 15 0 {my:.1f} -1 {0.155 * AW:.1f} 0 0 0 0 {0.071 * AW:.1f} 0 -1 0 2-4disc.dat")
     return out + [""]
 
 
