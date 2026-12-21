@@ -1,0 +1,71 @@
+name: Building instructions
+
+# Builds the LDraw models, renders every step and part with LeoCAD on a
+# virtual screen, and lays out the PDFs. On main the results are committed.
+on:
+  push:
+    branches: [main]
+    paths: ["tools/**", ".github/workflows/instructions.yml"]
+  pull_request:
+    paths: ["tools/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: LeoCAD and a virtual screen
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q leocad xvfb libgl1-mesa-dri
+
+      - name: LDraw parts library
+        uses: actions/cache@v4
+        with:
+          path: ~/ldraw
+          key: ldraw-complete-${{ github.run_id }}
+          restore-keys: ldraw-complete-
+
+      - name: Download the library if it isn't cached
+        run: |
+          if [ ! -d ~/ldraw/parts ]; then
+            curl -sSL -o /tmp/complete.zip https://library.ldraw.org/library/updates/complete.zip
+            unzip -q /tmp/complete.zip -d ~
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Models
+        run: python3 tools/build_model.py
+
+      - name: Instructions
+        run: |
+          pip install -q reportlab pillow
+          for m in model/*.mpd; do
+            xvfb-run -a -s "-screen 0 1920x1080x24" python3 tools/instructions.py "$m"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instructions
+          path: |
+            instructions/*.pdf
+            images/*.png
+
+      - name: Commit the results
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add model instructions images
+          if ! git diff --cached --quiet; then
+            git commit -m "Build the instructions again"
+            git push
+          fi

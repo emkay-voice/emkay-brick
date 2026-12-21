@@ -9,7 +9,7 @@ grille and a glass deck over the microphones, and a black tower that holds the s
 has its part number, and the building instructions are a booklet, step by step, like the ones in a
 LEGO box.
 
-![Emkay Brick](images/hero.png)
+![Emkay Brick](images/emkay-brick-pi5-5in.png)
 
 ## What goes inside
 

@@ -1,0 +1,308 @@
+{
+ "name": "emkay-brick-phone",
+ "info": {
+  "title": "Emkay Brick for a phone",
+  "subtitle": "An old phone with Emkay in the browser",
+  "needs": [
+   "An old phone \u2013 any width; up to 16 mm thick, case included",
+   "Emkay in the phone's browser: emkay.ai",
+   "An angled (90\u00b0) charging cable for the phone \u2013 the plug goes down into the foot, and a straight plug is too long",
+   "A USB power supply"
+  ]
+ },
+ "steps": [
+  {
+   "note": "base_phone",
+   "parts": [
+    {
+     "part": "3028",
+     "colour": 72,
+     "colour_name": "Dark Bluish Grey",
+     "name": "Plate  6 x 12",
+     "count": 1
+    },
+    {
+     "part": "3029",
+     "colour": 72,
+     "colour_name": "Dark Bluish Grey",
+     "name": "Plate  4 x 12",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "note": "cable",
+   "parts": [
+    {
+     "part": "3004",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Brick  1 x  2",
+     "count": 2
+    },
+    {
+     "part": "3008",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Brick  1 x  8",
+     "count": 2
+    },
+    {
+     "part": "3009",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Brick  1 x  6",
+     "count": 2
+    },
+    {
+     "part": "3622",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Brick  1 x  3",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3009",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Brick  1 x  6",
+     "count": 2
+    },
+    {
+     "part": "3010",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Brick  1 x  4",
+     "count": 5
+    },
+    {
+     "part": "3622",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Brick  1 x  3",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "note": "hole",
+   "parts": [
+    {
+     "part": "3020",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Plate  2 x  4",
+     "count": 6
+    },
+    {
+     "part": "3460",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Plate  1 x  8",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "2431",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Tile  1 x  4 with Groove",
+     "count": 4
+    },
+    {
+     "part": "3666",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Plate  1 x  6",
+     "count": 4
+    },
+    {
+     "part": "6636",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Tile  1 x  6",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "11477",
+     "colour": 15,
+     "colour_name": "White",
+     "name": "Slope Brick Curved  2 x  1",
+     "count": 24
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "2456",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  2 x  6",
+     "count": 2
+    },
+    {
+     "part": "3009",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  6",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3001",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  2 x  4",
+     "count": 3
+    },
+    {
+     "part": "3009",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  6",
+     "count": 1
+    },
+    {
+     "part": "3622",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  3",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "2456",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  2 x  6",
+     "count": 2
+    },
+    {
+     "part": "3009",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  6",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3001",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  2 x  4",
+     "count": 3
+    },
+    {
+     "part": "3009",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  6",
+     "count": 1
+    },
+    {
+     "part": "3622",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  3",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "2456",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  2 x  6",
+     "count": 2
+    },
+    {
+     "part": "3009",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  6",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "3001",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  2 x  4",
+     "count": 3
+    },
+    {
+     "part": "3009",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  6",
+     "count": 1
+    },
+    {
+     "part": "3622",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Brick  1 x  3",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "note": null,
+   "parts": [
+    {
+     "part": "11477",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Slope Brick Curved  2 x  1",
+     "count": 12
+    },
+    {
+     "part": "6636",
+     "colour": 0,
+     "colour_name": "Black",
+     "name": "Tile  1 x  6",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "note": "phone",
+   "parts": []
+  }
+ ]
+}

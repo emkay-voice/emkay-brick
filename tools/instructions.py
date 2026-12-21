@@ -33,6 +33,11 @@ NOTES = {
                     "USB-C cables go up through the hole at the back."),
     "screen": ("Slide the screen in from the top, Raspberry Pi on its back, "
                "cables down through the hole in the deck. Then close the top."),
+    "base_phone": "Two plates make the floor.",
+    "cable": "Leave the 2-stud gap in the back wall: the cable comes out here.",
+    "hole": "Leave the 4×2 hole: the phone's plug goes down here.",
+    "phone": ("Plug the angled cable into the phone, put the plug down through "
+              "the hole, and stand the phone in the slot, leaning on the back."),
 }
 
 
@@ -186,24 +191,27 @@ def main(model):
     hero = os.path.join(work, "hero.png")
     render(model, hero, size=1400, angles=(15, -25))
     trim(hero, pad=30)
+    os.makedirs(os.path.join(root, "images"), exist_ok=True)
+    Image.open(hero).save(os.path.join(root, "images", name + ".png"))
     pics = part_pictures(data, os.path.join(root, "render", "parts"))
 
     out = os.path.join(root, "instructions", name + ".pdf")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     W, H = landscape(A4)
     c = canvas.Canvas(out, pagesize=(W, H))
-    c.setTitle("Emkay Brick – building instructions")
+    info = data.get("info", {})
+    c.setTitle(f'{info.get("title", "Emkay Brick")} – building instructions')
     c.setAuthor("Andreas Lorensen")
 
     # cover
     total = sum(p["count"] for s in data["steps"] for p in s["parts"])
     draw_image(c, hero, W * 0.42, 40, W * 0.55, H - 80)
     c.setFillColor(BLUE)
-    c.setFont("Helvetica-Bold", 44)
-    c.drawString(40, H - 100, "Emkay Brick")
+    c.setFont("Helvetica-Bold", 44 if len(info.get("title", "")) < 14 else 34)
+    c.drawString(40, H - 100, info.get("title", "Emkay Brick"))
     c.setFillColor(HexColor("#222222"))
     c.setFont("Helvetica", 16)
-    c.drawString(42, H - 130, "Raspberry Pi 5 · Touch Display 2 (5″) · XVF3800")
+    c.drawString(42, H - 130, info.get("subtitle", ""))
     c.setFont("Helvetica-Bold", 22)
     c.drawString(42, H - 190, f"{total} pieces")
     c.setFont("Helvetica", 10)
@@ -220,13 +228,7 @@ def main(model):
     c.drawString(40, H - 60, "You also need")
     c.setFillColor(HexColor("#222222"))
     y = H - 100
-    for line in ["Raspberry Pi 5, 2 GB (1 GB works, 2 GB recommended)",
-                 "Raspberry Pi Touch Display 2, 5″, with the Pi mounted on its back",
-                 "ReSpeaker XMOS XVF3800 USB 4-mic array (the board without case)",
-                 "Speaker, 4 Ω 3–5 W, about 40 mm, on the board's speaker connector",
-                 "USB-C cable from the board to the Pi, as short as you can find",
-                 "Raspberry Pi 27 W USB-C power supply",
-                 "microSD card with Emkay (see emkay-bootable)"]:
+    for line in info.get("needs", []):
         c.setFont("Helvetica", 13)
         c.drawString(56, y, "•  " + line)
         y -= 24

@@ -36,8 +36,11 @@ def height(part):
 
 
 class Model:
-    def __init__(self, name):
+    def __init__(self, name, w=None, d=None, info=None, props=()):
         self.name = name
+        self.W, self.D = w or W, d or D
+        self.info = info or {}
+        self.props = list(props)
         self.steps = [[]]
         self.notes = [None]
         self.used = set()  # (x, z, plate level) cells taken
@@ -49,14 +52,14 @@ class Model:
         h = height(part)
         for x in range(x0, x0 + w):
             for z in range(z0, z0 + d):
-                if not (0 <= x < W and 0 <= z < D):
+                if not (0 <= x < self.W and 0 <= z < self.D):
                     raise ValueError(f"{part} outside the grid at {x},{z}")
                 for y in range(level, level + h):
                     if (x, z, y) in self.used:
                         raise ValueError(f"{part} collides at {x},{z},{y}")
                     self.used.add((x, z, y))
-        X = x0 * 20 - W * 10 - mx
-        Z = z0 * 20 - D * 10 - mz
+        X = x0 * 20 - self.W * 10 - mx
+        Z = z0 * 20 - self.D * 10 - mz
         Y = -level * 8 - _ybox(part)[1]   # bottom of the part on the level
         self.steps[-1].append((part, colour, X, Y, Z, rot))
 
@@ -74,13 +77,13 @@ class Model:
         """The part and its mirror image on the right-hand side."""
         w = ldraw.footprint(part + ".dat", rot)[0]
         self.add(part, colour, x0, z0, level, rot)
-        self.add(part, colour, W - x0 - w, z0, level, rot)
+        self.add(part, colour, self.W - x0 - w, z0, level, rot)
 
     def fill(self, cells, colour, level, pieces):
         """Cover a set of cells with pieces, biggest first."""
         todo = set(cells)
-        for z in range(D):
-            for x in range(W):
+        for z in range(self.D):
+            for x in range(self.W):
                 if (x, z) not in todo:
                     continue
                 for part, rot in pieces:
@@ -105,7 +108,7 @@ class Model:
             lines.append("0 STEP")
         main = [f"0 FILE {self.name}.ldr"] + lines
         with open(os.path.join(folder, self.name + ".mpd"), "w") as f:
-            f.write("\n".join(main + [""] + PROPS) + "\n")
+            f.write("\n".join(main + [""] + self.props) + "\n")
         data = []
         for s, note in zip(self.steps, self.notes):
             if not s:
@@ -120,7 +123,8 @@ class Model:
                  "name": ldraw.title(p), "count": n}
                 for (p, c), n in sorted(count.items())]})
         with open(os.path.join(folder, self.name + ".json"), "w") as f:
-            json.dump({"name": self.name, "steps": data}, f, indent=1)
+            json.dump({"name": self.name, "info": self.info, "steps": data}, f,
+                      indent=1)
         return len(data)
 
 
@@ -243,36 +247,139 @@ def tower(m, layers=15):
     m.step()
 
 
-# The screen is not a brick: a black panel with Emkay's face on it,
-# so the pictures show what the finished thing looks like.
-# Touch Display 2, 5": 91.46 x 143.4 mm, active area 62.1 x 110.4 mm (2.5 LDU/mm).
-def _face():
-    """Emkay's resting face, drawn with LDraw primitives (no textures)."""
-    out = []
-    for ex in (-40.4, 40.4):
+# ------------------------------------------------------------ stand-ins
+
+def stand_in(name, title, w, h, t, aw, ah):
+    """A screen or a phone that is drawn but not counted: a black slab with
+    Emkay's resting face, made of LDraw primitives (no textures).
+    Sizes in mm; the origin is the bottom of the front face."""
+    k = 2.5                       # LDU per mm
+    W2, H, T = w * k / 2, h * k, t * k
+    AW, AH = aw * k, ah * k
+    top = -(H + AH) / 2           # top of the picture, centred on the slab
+    ex, ey, r = 0.26 * AW, top + 0.337 * AH, 0.0477 * AW
+    out = [f"0 FILE {name}", f"0 {title} stand-in", "0 !LDRAW_ORG Unofficial_Part",
+           f"4 0 {-W2:g} 0 0 {W2:g} 0 0 {W2:g} {-H:g} 0 {-W2:g} {-H:g} 0",
+           f"4 0 {-W2:g} 0 {T:g} {-W2:g} {-H:g} {T:g} {W2:g} {-H:g} {T:g} {W2:g} 0 {T:g}",
+           f"4 0 {-W2:g} {-H:g} 0 {W2:g} {-H:g} 0 {W2:g} {-H:g} {T:g} {-W2:g} {-H:g} {T:g}",
+           f"4 0 {-W2:g} 0 0 {-W2:g} 0 {T:g} {-W2:g} {-H:g} {T:g} {-W2:g} {-H:g} 0",
+           f"4 0 {W2:g} 0 0 {W2:g} {-H:g} 0 {W2:g} {-H:g} {T:g} {W2:g} 0 {T:g}"]
+    for x in (-ex, ex):
         # upper half of each eye white, lower half grey, like the real face
-        out.append(f"1 15 {ex} -224 -1 7.4 0 0 0 0 -7.4 0 1 0 2-4ring2.dat")
-        out.append(f"1 71 {ex} -224 -1 7.4 0 0 0 0 7.4 0 1 0 2-4ring2.dat")
-    out.append("1 15 0 -134 -1 24 0 0 0 0 11 0 1 0 2-4disc.dat")
-    return out
+        out.append(f"1 15 {x:.1f} {ey:.1f} -1 {r:.2f} 0 0 0 0 {-r:.2f} 0 1 0 2-4ring2.dat")
+        out.append(f"1 71 {x:.1f} {ey:.1f} -1 {r:.2f} 0 0 0 0 {r:.2f} 0 1 0 2-4ring2.dat")
+    my = top + 0.674 * AH
+    out.append(f"1 15 0 {my:.1f} -1 {0.155 * AW:.1f} 0 0 0 0 {0.071 * AW:.1f} 0 1 0 2-4disc.dat")
+    return out + [""]
 
 
-PROPS = """0 FILE emkay-screen-5in.dat
-0 Touch Display 2 (5 inch) stand-in
-0 !LDRAW_ORG Unofficial_Part
-4 0 -114.3 0 0 114.3 0 0 114.3 -358.5 0 -114.3 -358.5 0
-4 0 -114.3 0 20 -114.3 -358.5 20 114.3 -358.5 20 114.3 0 20
-4 0 -114.3 -358.5 0 114.3 -358.5 0 114.3 -358.5 20 -114.3 -358.5 20
-""".splitlines() + _face()
+# Touch Display 2, 5": 91.46 x 143.4 x 8 mm, picture 62.1 x 110.4 mm
+SCREEN_5 = stand_in("emkay-screen-5in.dat", "Touch Display 2 (5 inch)",
+                    91.46, 143.4, 8, 62.1, 110.4)
+# a typical phone: 75 x 155 x 9 mm, almost all screen
+PHONE = stand_in("emkay-phone.dat", "Phone", 75, 155, 9, 69, 149)
+
+PI_INFO = {
+    "title": "Emkay Brick",
+    "subtitle": "Raspberry Pi 5 · Touch Display 2 (5″) · XVF3800",
+    "needs": ["Raspberry Pi 5, 2 GB (1 GB works, 2 GB recommended)",
+              "Raspberry Pi Touch Display 2, 5″, with the Pi mounted on its back",
+              "ReSpeaker XMOS XVF3800 USB 4-mic array (the board without case)",
+              "Speaker, 4 Ω 3–5 W, about 40 mm, on the board's speaker connector",
+              "USB-C cable from the board to the Pi, as short as you can find",
+              "Raspberry Pi 27 W USB-C power supply",
+              "microSD card with Emkay (see emkay-bootable)"],
+}
+
+PHONE_INFO = {
+    "title": "Emkay Brick for a phone",
+    "subtitle": "An old phone with Emkay in the browser",
+    "needs": ["An old phone – any width; up to 16 mm thick, case included",
+              "Emkay in the phone's browser: emkay.ai",
+              "An angled (90°) charging cable for the phone – the plug goes "
+              "down into the foot, and a straight plug is too long",
+              "A USB power supply"],
+}
+
+
+# ---------------------------------------------------------- phone variant
+
+def phone(m):
+    """A small foot that only holds a phone: no board, no speaker.
+    12 x 10 studs (96 x 80 mm). The sides of the slot are open, so a phone
+    of any width fits; it leans on the back rest."""
+    PW, PD = m.W, m.D
+    hole = {(x, z) for x in range(4, 8) for z in (3, 4)}
+    m.notes[0] = "base_phone"
+    m.add("3028", DARK, 0, 0, 0)
+    m.add("3029", DARK, 0, 6, 0)
+
+    m.step("cable")
+    for part, x in (("3009", 0), ("3009", 6)):
+        m.add(part, WHITE, x, 0, 1)
+    for part, x in (("3622", 0), ("3004", 3), ("3004", 7), ("3622", 9)):
+        m.add(part, WHITE, x, PD - 1, 1)
+    m.mirror("3008", WHITE, 0, 1, 1, 90)
+    m.step()
+    for part, x in (("3622", 1), ("3010", 4), ("3622", 8)):
+        m.add(part, WHITE, x, 0, 4)
+    for part, x in (("3010", 1), ("3010", 7)):
+        m.add(part, WHITE, x, PD - 1, 4)
+    m.mirror("3009", WHITE, 0, 0, 4, 90)
+    m.mirror("3010", WHITE, 0, 6, 4, 90)
+
+    m.step("hole")
+    deck = {(x, z) for x in range(PW) for z in range(PD)} - hole
+    m.fill(deck, WHITE, 7, [("3460", 0), ("3666", 0), ("3020", 0), ("3020", 90),
+                            ("3710", 0), ("3710", 90), ("3022", 0), ("3023b", 0),
+                            ("3023b", 90), ("3024", 0)])
+
+    m.step()
+    # the slot floor, and the lip that keeps the phone from sliding out
+    slot = {(x, z) for x in range(PW) for z in (3, 4)} - hole
+    m.fill(slot, WHITE, 8, [("6636", 0), ("2431", 0), ("3069b", 0), ("3070b", 0)])
+    for x in (0, 6):
+        m.add("3666", BLACK, x, 2, 8)
+        m.add("3666", BLACK, x, 2, 9)
+        m.add("6636", BLACK, x, 2, 10)
+    m.step()
+    for x in range(PW):
+        m.add("11477", WHITE, x, 0, 8, 0)
+        m.add("11477", WHITE, x, PD - 2, 8, 180)
+
+    # the back rest, six bricks high
+    for k in range(1, 7):
+        m.step()
+        y = 8 + 3 * (k - 1)
+        if k % 2:
+            for x in (0, 6):
+                m.add("2456", BLACK, x, 5, y)
+                m.add("3009", BLACK, x, 7, y)
+        else:
+            for x in (0, 4, 8):
+                m.add("3001", BLACK, x, 5, y)
+            for part, x in (("3622", 0), ("3009", 3), ("3622", 9)):
+                m.add(part, BLACK, x, 7, y)
+    m.step()
+    for x in range(PW):
+        m.add("11477", BLACK, x, 5, 26, 0)
+    for x in (0, 6):
+        m.add("6636", BLACK, x, 7, 26)
+
+    m.step("phone")
+    # the phone stands on the slot floor, its screen against the lip
+    m.prop("emkay-phone.dat", 0, -9 * 8, 3 * 20 - PD * 10)
 
 
 def main():
     out = os.path.join(os.path.dirname(__file__), "..", "model")
-    m = Model("emkay-brick-pi5-5in")
+    m = Model("emkay-brick-pi5-5in", info=PI_INFO, props=SCREEN_5)
     foot(m)
     tower(m)
-    n = m.write(out)
-    print(m.name, n, "steps")
+    print(m.name, m.write(out), "steps")
+    m = Model("emkay-brick-phone", 12, 10, info=PHONE_INFO, props=PHONE)
+    phone(m)
+    print(m.name, m.write(out), "steps")
 
 
 if __name__ == "__main__":

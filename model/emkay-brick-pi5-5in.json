@@ -1,5 +1,18 @@
 {
  "name": "emkay-brick-pi5-5in",
+ "info": {
+  "title": "Emkay Brick",
+  "subtitle": "Raspberry Pi 5 \u00b7 Touch Display 2 (5\u2033) \u00b7 XVF3800",
+  "needs": [
+   "Raspberry Pi 5, 2 GB (1 GB works, 2 GB recommended)",
+   "Raspberry Pi Touch Display 2, 5\u2033, with the Pi mounted on its back",
+   "ReSpeaker XMOS XVF3800 USB 4-mic array (the board without case)",
+   "Speaker, 4 \u03a9 3\u20135 W, about 40 mm, on the board's speaker connector",
+   "USB-C cable from the board to the Pi, as short as you can find",
+   "Raspberry Pi 27 W USB-C power supply",
+   "microSD card with Emkay (see emkay-bootable)"
+  ]
+ },
  "steps": [
   {
    "note": "base",
