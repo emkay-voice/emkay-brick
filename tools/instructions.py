@@ -50,7 +50,8 @@ def leocad():
 def render(model, out, *, step=None, last=None, size=900, angles=(25, -30)):
     cmd = leocad() + ["-l", LDRAW, model, "-i", out, "-w", str(size),
                       "-h", str(size), "--camera-angles", str(angles[0]),
-                      str(angles[1]), "--aa-samples", "4", "--orthographic"]
+                      str(angles[1]), "--aa-samples", "4", "--orthographic",
+                      "--zplanes", "1", "100000"]
     if step:
         cmd += ["-f", str(step), "-t", str(last or step), "--highlight",
                 "--highlight-color", "#FFFFB000"]
