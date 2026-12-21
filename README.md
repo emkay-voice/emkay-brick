@@ -41,8 +41,9 @@ foot is deep. It also keeps a tall screen from tipping over.
 
 ## Build it
 
-- [The building instructions](instructions/emkay-brick-pi5-5in.pdf) (PDF), with the full parts list
-  at the back: part number, colour and how many.
+- The building instructions (PDF), with the full parts list at the back – part number, colour
+  and how many: [Raspberry Pi and screen](instructions/emkay-brick-pi5-5in.pdf),
+  [phone](instructions/emkay-brick-phone.pdf).
 - [The model](model/emkay-brick-pi5-5in.mpd) as LDraw, to open in
   [LeoCAD](https://www.leocad.org), BrickLink Studio or LDView, and to import a parts list into
   BrickLink or Rebrickable.
@@ -56,9 +57,21 @@ colours are given by name (White, Black, Dark Bluish Gray, Light Bluish Gray, Tr
 
 | Variant | Status |
 |---|---|
-| Raspberry Pi 5 + Touch Display 2, 5″ | drawn – this one |
-| An old phone instead of a Pi and a screen | planned: the same foot, a narrower slot, a lip only at the bottom |
+| Raspberry Pi 5 + Touch Display 2, 5″ | drawn – 284 pieces, [instructions](instructions/emkay-brick-pi5-5in.pdf) |
+| An old phone | drawn – 111 pieces, [instructions](instructions/emkay-brick-phone.pdf), see below |
 | Touch Display 2, 7″ | planned: a 20-stud foot and tower |
+
+### For an old phone
+
+![Emkay Brick for a phone](images/emkay-brick-phone.png)
+
+A phone has its own microphones and speaker, so the foot only has to hold it and lead the cable
+away: 12 × 10 studs (96 × 80 mm), two bricks high. The phone stands in a slot behind a low lip
+and leans on a back rest. The sides of the slot are open, so a phone of any width fits; up to
+16 mm thick with its case. Its plug goes down through a hole in the deck – use an angled (90°)
+cable – and the cable leaves through the back. Emkay runs in the phone's browser.
+
+### Other screens
 
 A different screen width means moving the tower's sides: one stud is 8 mm, and a jumper plate
 takes half a stud.
@@ -76,7 +89,9 @@ python3 -m venv .venv && .venv/bin/pip install reportlab pillow
 .venv/bin/python tools/instructions.py model/emkay-brick-pi5-5in.mpd
 ```
 
-It needs LeoCAD and the [LDraw parts library](https://library.ldraw.org) in `~/ldraw`.
+It needs LeoCAD and the [LDraw parts library](https://library.ldraw.org) in `~/ldraw`. You don't
+have to: when `tools/` changes on main, GitHub Actions builds the models and the PDFs on a virtual
+screen and commits them.
 
 ## Questions and ideas
 
