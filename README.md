@@ -1,4 +1,4 @@
-# Emkay Brick
+# <img src='https://raw.githubusercontent.com/emkay-voice/design/main/icons/emkay-brick.png' card_color='#000000' width='50' height='50' style='vertical-align:bottom'/> Emkay Brick
 
 > **Concept** – an idea being tried out: designed and drawn, not yet built with real bricks.
 > It may change a lot. Part counts and the fit of the screen and the board are still to be
